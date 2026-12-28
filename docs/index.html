@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>QuantRisk MCP — Interactive JSON-RPC 2.0 Finance &amp; Risk Playground</title>
+  <meta name="description" content="Test QuantRisk MCP deterministic JSON-RPC 2.0 financial tools live in your browser: Black-Scholes Greeks, 5-year DCF/WACC, Kelly Drawdown Ruin, Parametric VaR Shock, and SaaS Rule of 40.">
+  <style>
+    :root{--bg:#F7F5F0;--card:#fff;--ink:#1A1917;--muted:#5A5852;--line:#E2DDD2;--accent:#1B4D3E;}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,-apple-system,sans-serif;line-height:1.55;padding:24px 18px 60px}
+    .wrap{max-width:1020px;margin:0 auto}
+    header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+    h1{margin:0;font-size:28px}
+    .links a{color:var(--accent);font-weight:600;text-decoration:none;margin-left:14px;font-size:13.5px}
+    .grid{display:grid;grid-template-columns:1fr 1.15fr;gap:18px}
+    .card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:18px}
+    button{background:var(--accent);color:#fff;border:0;border-radius:6px;padding:8px 13px;font-size:13px;font-weight:600;cursor:pointer;margin:0 6px 8px 0}
+    button.alt{background:#EFECE4;color:var(--ink)}
+    textarea{width:100%;height:190px;font-family:ui-monospace,Consolas,monospace;font-size:12.5px;padding:10px;border:1px solid #CFC9BC;border-radius:6px}
+    pre{background:#131B18;color:#E7F5EE;padding:14px;border-radius:6px;overflow-x:auto;font-size:12px;line-height:1.5;min-height:240px;margin:0;white-space:pre-wrap}
+    .cta{margin-top:20px;background:#182420;color:#F5F2EB;border-radius:8px;padding:18px 20px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+    .cta a{background:#34D399;color:#0B1E17;padding:9px 14px;border-radius:6px;font-weight:700;text-decoration:none;font-size:13.5px}
+    @media(max-width:820px){.grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>QuantRisk MCP — Zero-Dependency Finance &amp; Risk Server</h1>
+        <div style="color:var(--muted);font-size:14px;">5 deterministic JSON-RPC 2.0 MCP tools · MIT · Docker-ready (`node src/server.mjs`)</div>
+      </div>
+      <div class="links">
+        <a href="https://github.com/ethansawyerpgh-collab/quant-risk-mcp" target="_blank">GitHub Repo</a>
+        <a href="https://ethansawyerpgh-collab.github.io/sawyer-digital-tools/" target="_blank">55-Page Calculator Storefront</a>
+      </div>
+    </header>
+
+    <div class="card" style="margin-bottom:16px;">
+      <strong style="display:block;margin-bottom:8px;font-size:13px;color:var(--muted);">1-CLICK MCP JSON-RPC 2.0 PRESETS:</strong>
+      <button type="button" data-p="bs">black_scholes_greeks</button>
+      <button type="button" data-p="dcf">dcf_wacc_valuation</button>
+      <button type="button" data-p="kelly">kelly_drawdown_ruin</button>
+      <button type="button" data-p="var">parametric_var_shock</button>
+      <button type="button" data-p="saas">saas_rule_of_40_valuation</button>
+      <button type="button" class="alt" data-p="list">tools/list</button>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <strong style="display:block;margin-bottom:8px;font-size:13px;">JSON-RPC 2.0 Request Payload</strong>
+        <textarea id="req-box"></textarea>
+        <div style="margin-top:10px;"><button id="btn-run" type="button">Execute MCP Call</button></div>
+      </div>
+      <div class="card">
+        <strong style="display:block;margin-bottom:8px;font-size:13px;">Structured JSON-RPC 2.0 Response</strong>
+        <pre id="res-box"></pre>
+      </div>
+    </div>
+
+    <div class="cta">
+      <div>
+        <strong>Want the Full Unlocked Excel Workbooks &amp; Institutional Templates?</strong>
+        <div style="color:#CFE0D9;font-size:13.5px;">Grab our 3-Statement DCF/WACC Excel Model ($39), VA Loan Underwriter ($29), or Applied Quant MCP Bundle on Sawyer Digital Tools.</div>
+      </div>
+      <a href="https://ethansawyerpgh-collab.github.io/sawyer-digital-tools/" target="_blank">Explore Sawyer Digital Tools</a>
+    </div>
+  </div>
+  <script type="module">
+    import { handleMcpJsonRpc } from './quant-core.mjs';
+    const PRESETS = {
+      bs: { jsonrpc:'2.0', id:1, method:'tools/call', params:{ name:'black_scholes_greeks', arguments:{ spot:185, strike:190, years:0.5, rate:0.045, vol:0.28, optionType:'call' } } },
+      dcf: { jsonrpc:'2.0', id:2, method:'tools/call', params:{ name:'dcf_wacc_valuation', arguments:{ fcfYear0:120, growthPct:13, terminalGrowthPct:2.5, riskFreePct:4.2, beta:1.15, erpPct:5.2, netDebt:300, shares:60 } } },
+      kelly: { jsonrpc:'2.0', id:3, method:'tools/call', params:{ name:'kelly_drawdown_ruin', arguments:{ winRatePct:56, avgWinR:1.65, avgLossR:1.0, feeDragR:0.05, riskPerTradePct:2.0 } } },
+      var: { jsonrpc:'2.0', id:4, method:'tools/call', params:{ name:'parametric_var_shock', arguments:{ portfolioUsd:50000, dailyVolPct:2.1, shockMultiplier:2.2, horizonDays:1 } } },
+      saas: { jsonrpc:'2.0', id:5, method:'tools/call', params:{ name:'saas_rule_of_40_valuation', arguments:{ arrMillions:6.5, yoyGrowthPct:44, fcfMarginPct:9, grossMarginPct:80, ndrPct:115 } } },
+      list: { jsonrpc:'2.0', id:6, method:'tools/list' },
+    };
+    const reqBox = document.getElementById('req-box');
+    const resBox = document.getElementById('res-box');
+    function run() {
+      try {
+        const res = handleMcpJsonRpc(JSON.parse(reqBox.value));
+        resBox.textContent = JSON.stringify(res, null, 2);
+      } catch (e) {
+        resBox.textContent = JSON.stringify({ error: e.message }, null, 2);
+      }
+    }
+    document.querySelectorAll('[data-p]').forEach(b => b.addEventListener('click', () => {
+      reqBox.value = JSON.stringify(PRESETS[b.getAttribute('data-p')], null, 2);
+      run();
+    }));
+    document.getElementById('btn-run').addEventListener('click', run);
+    reqBox.value = JSON.stringify(PRESETS.bs, null, 2);
+    run();
+  </script>
+</body>
+</html>

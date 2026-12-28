@@ -1,0 +1,23 @@
+{
+  "name": "quant-risk-mcp",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Zero-dependency Node.js Model Context Protocol (MCP) JSON-RPC 2.0 server for deterministic Black-Scholes Greeks, 5-year DCF/WACC valuation, Kelly & drawdown risk-of-ruin, parametric VaR shock, and SaaS Rule-of-40 valuation.",
+  "scripts": {
+    "start": "node src/server.mjs",
+    "test": "node --test test/quant-risk.test.mjs"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "quant",
+    "finance",
+    "black-scholes",
+    "dcf",
+    "kelly-criterion",
+    "var",
+    "json-rpc"
+  ],
+  "author": "Ethan Sawyer",
+  "license": "MIT"
+}
