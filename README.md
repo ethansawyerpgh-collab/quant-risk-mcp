@@ -1,5 +1,7 @@
 # QuantRisk MCP — Zero-Dependency Financial & Risk Math MCP Server
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-ethansawyerpgh-collab-quant-risk-mcp-b64e03c1/badge.svg)](https://www.tensorblock.co/mcp/servers/github-ethansawyerpgh-collab-quant-risk-mcp-b64e03c1)
+
 A pure ESM Node.js **Model Context Protocol (MCP)** JSON-RPC 2.0 stdio server delivering 5 deterministic institutional finance & quantitative risk tools with zero external runtime dependencies.
 
 - **Live Browser Playground:** https://ethansawyerpgh-collab.github.io/quant-risk-mcp/
