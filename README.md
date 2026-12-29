@@ -27,3 +27,7 @@ A pure ESM Node.js **Model Context Protocol (MCP)** JSON-RPC 2.0 stdio server de
 }
 ```
 Docker is also supported out of the box via the included `Dockerfile` and `glama.json`.
+
+## Ready-to-Install Agent Skill & Companion Kits
+- **Agensi Agent Skill (Claude Code / Cursor / Codex):** https://www.agensi.io/skills/quantrisk-options-dcf-kelly-engine
+- **Direct Polar.sh Downloadable Bundles (MCP Server, DCF Excel Model & Python Walk-Forward Risk Kit):** https://ethansawyerpgh-collab.github.io/sawyer-digital-tools/
